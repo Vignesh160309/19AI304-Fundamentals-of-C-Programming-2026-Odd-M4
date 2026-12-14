@@ -41,7 +41,56 @@
 ### Step 14: 
   Stop
 # Program:
+#include<stdio.h>
+void validateDate()
+{
+int dd,mm,yy;
+printf("Enter date (DD/MM/YYYY): ");
+scanf("%d/%d/%d",&dd,&mm,&yy);
+if(yy<1900 || yy>9999)
+printf("Year is not valid");
+else if(mm<1 || mm>12)
+printf("Month is not valid");
+else if(mm==2)
+{
+if((yy%400==0)||(yy%4==0 && yy%100!=0))
+{
+if(dd>=1 && dd<=29)
+printf("Date is valid");
+else
+printf("Date is invalid");
+}
+else
+{
+if(dd>=1 && dd<=28)
+printf("Date is valid");
+else
+printf("Date is invalid");
+}
+}
+else if(mm==4 || mm==6 || mm==9 || mm==11)
+{
+if(dd>=1 && dd<=30)
+printf("Date is valid");
+else
+printf("Date is invalid");
+}
+else
+{
+if(dd>=1 && dd<=31)
+printf("Date is valid");
+else
+printf("Date is invalid");
+}
+}
+int main()
+{
+validateDate();
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{AB88DAA3-9FE5-461F-9F37-A6C5E493BA59}" src="https://github.com/user-attachments/assets/5adba0ed-648a-4e36-afa6-ec08cc4bdb39" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +138,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include<stdio.h>
+int max(int a,int b)
+{
+if(a>b)
+return a;
+else
+return b;
+}
+int min(int a,int b)
+{
+if(a>b)
+return b;
+else
+return a;
+}
+int main()
+{
+int num1,num2,maximum,minimum;
+printf("Enter two numbers: ");
+scanf("%d%d",&num1,&num2);
+maximum=max(num1,num2);
+minimum=min(num1,num2);
+printf("Maximum = %d\n",maximum);
+printf("Minimum = %d",minimum);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{7199174A-E526-49C2-858D-85FF62BA9D83}" src="https://github.com/user-attachments/assets/8d71a4fc-e290-457e-847a-0bf36e347b52" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +214,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include<stdio.h>
+float celtof()
+{
+float C,F;
+printf("Enter the temperature in Celsius: ");
+scanf("%f",&C);
+F=(C*9/5)+32;
+return F;
+}
+float ftocel()
+{
+float f,celsius;
+printf("Enter the temperature in Fahrenheit: ");
+scanf("%f",&f);
+celsius=(f-32)*5/9;
+return celsius;
+}
+int main()
+{
+float F,C;
+F=celtof();
+printf("Temperature in Fahrenheit = %.2f\n",F);
+C=ftocel();
+printf("Temperature in Celsius = %.2f",C);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{5250518F-C0FE-4804-855E-F70D65AE854D}" src="https://github.com/user-attachments/assets/a971e124-1672-4661-8fbb-db02e82fca48" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +290,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include<stdio.h>
+#define R 4
+#define C 4
+void spiralPrint(int m,int n,int a[R][C])
+{
+int k=0,l=0,i;
+while(k<m && l<n)
+{
+for(i=l;i<n;i++)
+printf("%d ",a[k][i]);
+k++;
+for(i=k;i<m;i++)
+printf("%d ",a[i][n-1]);
+n--;
+if(k<m)
+{
+for(i=n-1;i>=l;i--)
+printf("%d ",a[m-1][i]);
+m--;
+}
+if(l<n)
+{
+for(i=m-1;i>=k;i--)
+printf("%d ",a[i][l]);
+l++;
+}
+}
+}
+int main()
+{
+int a[R][C]={{1,2,3,4},{5,6,7,8},{9,10,11,12},{13,14,15,16}};
+printf("Spiral order: ");
+spiralPrint(R,C,a);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{7E68C802-6289-4FEB-B329-05ACA63C56E4}" src="https://github.com/user-attachments/assets/d66557e9-eb05-466f-b7ec-431313c8552f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +362,36 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+void convertFirstCLastC(char str[])
+{
+int len,i;
+len=strlen(str);
+str[0]=toupper(str[0]);
+for(i=1;i<len-1;i++)
+{
+if(str[i]==' ')
+{
+str[i-1]=toupper(str[i-1]);
+str[i+1]=toupper(str[i+1]);
+}
+}
+str[len-1]=toupper(str[len-1]);
+}
+int main()
+{
+char str[100];
+printf("Enter a string: ");
+gets(str);
+convertFirstCLastC(str);
+printf("Modified string: %s",str);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{3D028D02-193E-4E84-9C63-7A25457E8977}" src="https://github.com/user-attachments/assets/89f91f48-340b-4270-a575-19c9f0f40750" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
